@@ -75,6 +75,13 @@ pub struct ProjectHeader {
     /// link on the projects index, no rendered page, and none of its
     /// files (assets included) are deployed. It remains only in source
     pub hidden: bool,
+
+    #[serde(default, deserialize_with = "empty_as_none")]
+    /// An external URL the project links to, in place of a page
+    ///
+    /// When set, the project has no `.html` or `.md` file: its link on
+    /// the projects index and sidebar points here, and no page is rendered
+    pub link: Option<String>,
 }
 
 /// Deserializes an empty string into [`None`]

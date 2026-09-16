@@ -1,0 +1,9 @@
+{
+    "title": "WebGPU 2D Wave Simulator (WIP)",
+    "collab-type": "Individual Project",
+    "status": "In Progress",
+    "desc": "Interactive 2D wave simulation in the browser using Rust + WebGPU",
+    "date": "Sep 2026",
+    "location": null,
+    "link": "https://wave.arpadvoros.com"
+}

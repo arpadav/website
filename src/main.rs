@@ -80,9 +80,12 @@ fn main() {
     // this is a pre-requisite for deploying. need to know
     // WHERE to deploy. the source is indicated by a `Page::src`
     // --------------------------------------------------
+    // `link` projects have no page to deploy
+    // --------------------------------------------------
     let projects = projects::ALL_PROJECTS
         .iter()
         .flat_map(|(_, proj)| proj)
+        .filter(|proj| proj.page.header.link.is_none())
         .collect::<Vec<_>>();
     projects.iter().for_each(|proj| {
         match deployutil::DEPLOYMENT_MAP

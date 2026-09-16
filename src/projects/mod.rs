@@ -38,6 +38,8 @@ use page::{ProjectHeader, ProjectTemplate};
 /// * Each project is expected to have both a `.json` and `.html`
 ///   file. If either file is missing, a warning is printed and the
 ///   project is then skipped.
+/// * A project whose `.json` sets `link` has only the `.json`: its
+///   entry points at that URL and no page is rendered.
 pub static ALL_PROJECTS: LazyLock<Vec<(ProjectCategory, Vec<Page<ProjectTemplate>>)>> =
     LazyLock::new(|| {
         // --------------------------------------------------
@@ -89,12 +91,12 @@ pub static ALL_PROJECTS: LazyLock<Vec<(ProjectCategory, Vec<Page<ProjectTemplate
                 eprintln!("Warning: Missing JSON file for project: {}", project_path.display());
                 return None;
             }
-            let json_path = json_path.display().to_string();
+            let json_file = json_path.display().to_string();
             // --------------------------------------------------
             // parse json: if hidden, remove the entire project
             // folder subtree from deployment and return None
             // --------------------------------------------------
-            let mut project_header: ProjectHeader = crate::json_template!(json_path);
+            let mut project_header: ProjectHeader = crate::json_template!(json_file);
             if project_header.hidden {
                 // --------------------------------------------------
                 // remove every entry under the project folder: the
@@ -116,7 +118,12 @@ pub static ALL_PROJECTS: LazyLock<Vec<(ProjectCategory, Vec<Page<ProjectTemplate
             // however, if both exist, panic! dont know which
             // one to use
             // --------------------------------------------------
+            // a `link` project has no page, so it must have neither
+            // --------------------------------------------------
+            let has_link = project_header.link.is_some();
             let (content, src_path, srctype) = match (html_path.exists(), md_path.exists()) {
+                (false, false) if has_link => (String::new(), json_path, SourceType::Html),
+                (true, _) | (_, true) if has_link => panic!("Error: Project {} sets `link`, but also has an HTML or Markdown page. Only one can be used. Not deploying LOL!", project_path.display()),
                 (true, true) => panic!("Error: Both HTML and Markdown files exist for project: {}. Only one can be used. Not deploying LOL!", project_path.display()),
                 (false, false) => {
                     eprintln!("Warning: Missing HTML or Markdown file for project: {}", project_path.display());
@@ -137,7 +144,10 @@ pub static ALL_PROJECTS: LazyLock<Vec<(ProjectCategory, Vec<Page<ProjectTemplate
                     // --------------------------------------------------
                     // <<STYLE+TAG>>
                     // --------------------------------------------------
-                    url: format!("/projects/{}/", project_name),
+                    url: project_header
+                        .link
+                        .clone()
+                        .unwrap_or_else(|| format!("/projects/{}/", project_name)),
                     header: project_header,
                     content,
                     sidebar: SidebarType::Projects,
