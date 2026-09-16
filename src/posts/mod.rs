@@ -12,6 +12,12 @@ use parse_fs::_INNER_POSTS_PAGES;
 // --------------------------------------------------
 // statics
 // --------------------------------------------------
+/// The visibility switch for the posts listing
+///
+/// Tied to: `templates/posts/posts.json`. The listing is linked from
+/// the home tab and the navbar, so one switch drives both
+pub static POSTS_CONFIG: LazyLock<PostsConfig> = crate::lazy_json_template!("posts/posts.json");
+
 /// Metadata for posts, used for indexing and display
 pub static POSTS_META: LazyLock<Vec<Post>> = LazyLock::new(|| {
     LazyLock::force(&_INNER_POSTS_PAGES);
@@ -96,6 +102,32 @@ pub static POSTS_PAGES: LazyLock<Vec<Page<PostTemplate>>> = LazyLock::new(|| {
         })
         .collect()
 });
+
+#[derive(Deserialize)]
+/// Posts configuration, describing whether the listing is linked
+pub struct PostsConfig {
+    /// Whether the posts listing can be found from the site
+    ///
+    /// When false, the home tab and navbar links are suppressed. The
+    /// listing and every post still deploy, so `/posts` resolves for
+    /// anyone handed the URL
+    pub posts_findable: bool,
+
+    /// The posts link identity
+    ///
+    /// Must equal the home tab `id` (`homepage/tabs/tab-links.json`)
+    /// and the navbar `disp` (`general/navbar.json`)
+    pub id: String,
+}
+/// [`PostsConfig`] implementation
+impl PostsConfig {
+    /// Whether a posts link with this `id` should be suppressed
+    ///
+    /// True only when the listing is unfindable and the `id` matches
+    pub fn suppresses(&self, id: &str) -> bool {
+        !self.posts_findable && id == self.id
+    }
+}
 
 #[derive(Template, Default)]
 #[template(path = "posts/posts-homepage.html")]

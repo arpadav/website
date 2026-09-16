@@ -34,12 +34,13 @@ pub static ALL_TABS: LazyLock<Vec<Tab>> = LazyLock::new(|| {
         ))),
     };
     // --------------------------------------------------
-    // remaining links, dropping the cv tab if it is unfindable
+    // remaining links, dropping the cv / posts tabs if unfindable
     // --------------------------------------------------
     let REMAINING_TABS: Vec<TabHead> = crate::json_template!("homepage/tabs/tab-links.json");
     let mut REMAINING_TABS: Vec<Tab> = REMAINING_TABS
         .into_iter()
         .filter(|tab| !crate::cv::CV.suppresses(&tab.id))
+        .filter(|tab| !crate::posts::POSTS_CONFIG.suppresses(&tab.id))
         .map(Tab::from)
         .collect();
     // --------------------------------------------------
