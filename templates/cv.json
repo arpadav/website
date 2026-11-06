@@ -1,5 +1,5 @@
 {
-    "cv_findable": false,
+    "cv_findable": true,
     "cv_url_servable": true,
     "id": "cv",
     "deploy_path": "cv.pdf"
