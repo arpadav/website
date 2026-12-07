@@ -1,4 +1,4 @@
-# arpadvoros.com
+# arpad.net
 
 [personal, professional website](https://arpadav.github.io/)
 

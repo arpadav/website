@@ -6,11 +6,11 @@ There are plenty of tutorials on how to transfer your domain to Cloudflare from 
 
 See my [struggle](#struggle) at the end to understand how I got here.
 
-[result :) click me to see a picture of my beautiful childhood pet cat](https://images.arpadvoros.com/share/zHZ_RlibRuu-D-mDv8lnpYRr3sv7ySpxGBSyzK3dN-K8qAXWoyr_MZMIm6zmr8Gai48)
+[result :) click me to see a picture of my beautiful childhood pet cat](https://images.arpad.net/share/zHZ_RlibRuu-D-mDv8lnpYRr3sv7ySpxGBSyzK3dN-K8qAXWoyr_MZMIm6zmr8Gai48)
 
 ## goals
 
-1. Share read-only images/albums with friends on my website @ `images.arpadvoros.com`
+1. Share read-only images/albums with friends on my website @ `images.arpad.net`
 2. Host images on my TrueNAS Scale NAS using Immich
 3. Click `Share` and fetch a link (with/without password)
 4. Secure with HTTPS
@@ -53,7 +53,7 @@ A TLDR of the video is:
 The instructions above were for any Docker Compose YAML file -> custom TrueNAS app. These instructions are explicitly for Immich Public Proxy.
 
 1. Copy-paste [this `docker-compose.yml`](https://github.com/alangrainger/immich-public-proxy/blob/main/docker-compose.yml) into `<path-to-pool>/immich-public-proxy/compose.yml`
-2. Change `PUBLIC_BASE_URL` to your domain, e.g., `images.arpadvoros.com` for me. Even if this domain is not yet configured, don't worry.
+2. Change `PUBLIC_BASE_URL` to your domain, e.g., `images.arpad.net` for me. Even if this domain is not yet configured, don't worry.
 3. Change `IMMICH_URL` to the URL of your Immich instance. This can **not** be `localhost` since this URL is defined within the Docker container. It must be a static IP or some domain name of your NAS. For example, `192.168.0.100:30041`.
 4. I would recommend adding another environment variable called `IPP_PORT` to customize your port value. Ensure to modify the `ports` and `healthcheck` sections with that hard-coded port. If this is not done, it will **always** default to 3000, which prevents the healthcheck from working and looks like the app is not running. This environment variable is not documented in the repo, but you can search for it in issues and [also here](https://github.com/alangrainger/immich-public-proxy/blob/93b6e6ef5171ec0cd6600c6c4af2659527560b34/app/src/index.ts#L186).
 
@@ -84,7 +84,7 @@ My instructions:
 
     ```markdown
     **Subdomain**: images
-    **Domain**: arpadvoros.com
+    **Domain**: arpad.net
     **Service Type**: HTTP      _# this is internal / local. It is HTTP locally, but HTTPS via the Cloudflare tunnel. You can set this to HTTPS if you have Immich configured as such._
     **URL**: NAS_IP:IPP_PORT    _# this is the Immich Public Proxy env variable, see above._
     ```
